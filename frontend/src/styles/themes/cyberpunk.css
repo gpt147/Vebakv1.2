@@ -1,0 +1,323 @@
+/* Cyberpunk Theme - Futuristic AI Development Interface */
+
+.theme-cyberpunk {
+  /* Core Colors */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #1a1a2e; 
+  --bg-tertiary: #16213e;
+  --bg-glass: rgba(26, 26, 46, 0.8);
+  
+  /* Neon Accent Colors */
+  --accent-cyan: #00f5ff;
+  --accent-magenta: #ff0080;
+  --accent-yellow: #ffff00;
+  --accent-green: #39ff14;
+  --accent-purple: #bf00ff;
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b8bcc8;
+  --text-muted: #6c7293;
+  --text-accent: var(--accent-cyan);
+  
+  /* Gradient Definitions */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-neon: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+  --gradient-neural: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5);
+  --gradient-hologram: linear-gradient(135deg, #00ffff 0%, #0080ff 50%, #8000ff 100%);
+  
+  /* Glass Effects */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --glass-blur: blur(16px);
+  
+  /* Shadows & Glows */
+  --shadow-neon: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor;
+  --shadow-cyber: 0 4px 20px rgba(0, 245, 255, 0.3);
+  --shadow-deep: 0 10px 40px rgba(0, 0, 0, 0.5);
+  
+  /* Borders */
+  --border-cyber: 1px solid rgba(0, 245, 255, 0.3);
+  --border-neon: 1px solid var(--accent-cyan);
+  --border-glass: 1px solid var(--glass-border);
+}
+
+/* Neural Network Background Pattern */
+.theme-cyberpunk::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(191, 0, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Cyberpunk Typography */
+.theme-cyberpunk {
+  font-family: 'Orbitron', 'Rajdhani', 'Exo 2', monospace;
+}
+
+.cyber-title {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: var(--gradient-neural);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: neural-flow 3s ease-in-out infinite;
+}
+
+.cyber-text {
+  font-family: 'Rajdhani', monospace;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.neon-text {
+  color: var(--accent-cyan);
+  text-shadow: var(--shadow-neon);
+  animation: neon-pulse 2s ease-in-out infinite alternate;
+}
+
+/* Cyberpunk Components */
+.cyber-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--border-glass);
+  border-radius: 12px;
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gradient-neon);
+  animation: scan-line 3s linear infinite;
+}
+
+.cyber-button {
+  background: var(--glass-bg);
+  border: var(--border-cyber);
+  color: var(--text-accent);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'Rajdhani', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cyber-button:hover {
+  box-shadow: var(--shadow-cyber);
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.cyber-button:hover::before {
+  left: 100%;
+}
+
+.cyber-button:active {
+  transform: translateY(0);
+}
+
+/* Primary Action Button */
+.cyber-button-primary {
+  background: var(--gradient-neon);
+  color: var(--bg-primary);
+  border: none;
+  font-weight: 700;
+}
+
+.cyber-button-primary:hover {
+  box-shadow: 
+    var(--shadow-neon),
+    0 8px 25px rgba(0, 245, 255, 0.4);
+}
+
+/* Input Fields */
+.cyber-input {
+  background: var(--glass-bg);
+  border: var(--border-cyber);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: 'Rajdhani', monospace;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.2);
+  background: rgba(0, 245, 255, 0.05);
+}
+
+.cyber-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Progress Bars */
+.cyber-progress {
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cyber-progress-bar {
+  height: 100%;
+  background: var(--gradient-neon);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.cyber-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: progress-shine 2s linear infinite;
+}
+
+/* Status Indicators */
+.status-online {
+  color: var(--accent-green);
+  text-shadow: 0 0 10px var(--accent-green);
+}
+
+.status-processing {
+  color: var(--accent-yellow); 
+  text-shadow: 0 0 10px var(--accent-yellow);
+  animation: processing-pulse 1s ease-in-out infinite;
+}
+
+.status-error {
+  color: var(--accent-magenta);
+  text-shadow: 0 0 10px var(--accent-magenta);
+}
+
+/* Animations */
+@keyframes neural-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes neon-pulse {
+  from { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+  to { text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100vw); }
+}
+
+@keyframes progress-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes processing-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes hologram-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.9; }
+}
+
+/* File Tree Styling */
+.cyber-file-tree {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+}
+
+.cyber-file-item {
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.cyber-file-item:hover {
+  border-left-color: var(--accent-cyan);
+  background: rgba(0, 245, 255, 0.05);
+}
+
+.cyber-file-item.active {
+  border-left-color: var(--accent-cyan);
+  background: var(--gradient-neon);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+/* Terminal/Console Styling */
+.cyber-terminal {
+  background: var(--bg-primary);
+  font-family: 'Fira Code', monospace;
+  color: var(--accent-green);
+  padding: 16px;
+  border-radius: 8px;
+  border: var(--border-cyber);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.cyber-terminal .log-info { color: var(--accent-cyan); }
+.cyber-terminal .log-warn { color: var(--accent-yellow); }
+.cyber-terminal .log-error { color: var(--accent-magenta); }
+.cyber-terminal .log-success { color: var(--accent-green); }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cyber-button {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+  
+  .cyber-title {
+    font-size: 1.5rem;
+  }
+  
+  .cyber-input {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+}
